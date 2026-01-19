@@ -7,7 +7,14 @@ interface DOMRectReadOnly {
     readonly right: number;
     readonly bottom: number;
     readonly left: number;
+    toJSON(): any;
 }
+
+declare var DOMRectReadOnly: {
+    prototype: DOMRectReadOnly;
+    new(x?: number, y?: number, width?: number, height?: number): DOMRectReadOnly;
+    fromRect(other?: DOMRectInit): DOMRectReadOnly;
+};
 
 declare global {
     interface ResizeObserverCallback {
